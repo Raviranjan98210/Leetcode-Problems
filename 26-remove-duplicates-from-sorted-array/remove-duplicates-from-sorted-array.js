@@ -3,16 +3,12 @@
  * @return {number}
  */
 var removeDuplicates = function(nums) {
-    if(nums.length === 1) return
-    let uniq = 0
-    let uniqCount = 1
-
-    for(let i = 1; i<nums.length; i++){
-        if(nums[i] !== nums[i-1]){
-            nums[uniq + 1] = nums[i]
-            uniq++
-            uniqCount += 1
-        }
-    }   
-    return uniqCount
+  let p1=0
+  for(let p2=1; p2<nums.length; p2++){
+    if(nums[p2]!== nums[p1]){
+        [nums[p1+1],nums[p2]] = [nums[p2],nums[p1+1]]
+        p1++
+    }
+  }
+ return p1+1
 };
